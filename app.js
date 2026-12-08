@@ -1,7 +1,7 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
-const ADRES = "ilan.json";
+const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
@@ -44,6 +44,36 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+function suz() {
+  const seciliAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUygun = !seciliAlan || ilan.alan === seciliAlan;
+
+    const pozisyon = (ilan.pozisyon ?? "").toLocaleLowerCase("tr");
+    const firma = (ilan.firma ?? "").toLocaleLowerCase("tr");
+    const tur = (ilan.tur ?? "").toLocaleLowerCase("tr");
+    const alanMetni = (ALAN_ADI[ilan.alan] ?? ilan.alan ?? "").toLocaleLowerCase("tr");
+
+    const metinUygun =
+      !aranan ||
+      pozisyon.includes(aranan) ||
+      firma.includes(aranan) ||
+      tur.includes(aranan) ||
+      alanMetni.includes(aranan);
+
+    return alanUygun && metinUygun;
+  });
+
+  ciz(sonuc);
+}
+
+function dinleyicileriKur() {
+  $("#alan").addEventListener("change", suz);
+  $("#arama").addEventListener("input", suz);
+}
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -57,9 +87,12 @@ async function baslat() {
     }
 
 
-    ilanlar = await yanit.json();// TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
+    ilanlar = await yanit.json();  // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
 
-    ciz(ilanlar);
+    dinleyicileriKur();
+    suz();
+
+    
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
