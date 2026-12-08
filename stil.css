@@ -1,0 +1,76 @@
+:root {
+  --ton: 196;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 65% 25%);
+  --ana-acik: hsl(var(--ton) 50% 95%);
+  --yuzey: #ffffff;
+  --metin: #1e293b;
+  --cizgi: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--yuzey);
+  color: var(--metin);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  background-color: var(--ana-acik);
+  border-bottom: 2px solid var(--ana);
+  padding: 1rem 1.25rem;
+}
+
+h1,
+h2 {
+  color: var(--ana);
+  margin-top: 0;
+}
+
+nav a {
+  color: var(--ana);
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: 1rem;
+}
+
+nav a:hover {
+  color: var(--ana-koyu);
+  text-decoration: underline;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+button[type="submit"] {
+  background-color: var(--ana);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--ana-koyu);
+}
+
+footer {
+  border-top: 1px solid var(--cizgi);
+  padding: 1rem 1.25rem;
+  color: var(--metin);
+}
+

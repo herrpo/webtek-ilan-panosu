@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staj ve İş İlanı Panosu</title>
+  <link rel="stylesheet" href="stil.css">
   <script src="form.js" defer></script>
 
 </head>
@@ -31,7 +32,6 @@
         <p>
           <label for="ad-soyad">Ad soyad</label>
           <input type="text" id="ad-soyad" name="ad-soyad" required  placeholder="Örn. Arian Nabil">
-          placeholder="Örn. Ayşe Yılmaz">
         </p>
 
         <p>
@@ -42,13 +42,13 @@
         <p>
           <label for="telefon">Cep telefonu</label>
           <input type="tel" id="telefon" name="telefon" required
-                 pattern="05[0-9]{9} placeholder="Örn. 05*********">
+                 pattern="05[0-9]{9}" placeholder="Örn. 05xxxxxxxxx" 
                  title="Telefon 05 ile başlamalı ve 11 rakamdan oluşmalı. Örnek: 05321234567">
         </p>
 
         <p>
           <label for="baglanti">GitHub ya da CV bağlantınız</label>
-          <input type="url" id="baglanti" name="baglanti" required placeholder="Örn. https://example.com/">
+          <input type="url" id="baglanti" name="baglanti" required placeholder="Örn https://example.com">
         </p>
 
         <p>
