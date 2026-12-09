@@ -2,19 +2,43 @@
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let liste = listeyiOku(); // ilan id'lerinden oluşan dizi, örn. [2, 7]
 
+// ---------- localStorage ----------
+function listeyiOku() {
+  try {
+    const veri = JSON.parse(localStorage.getItem(ANAHTAR));
+    return Array.isArray(veri) ? veri.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+function listeyiYaz() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(liste));
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = "Başvuracaklarım: " + liste.length;
+}
+
+function dugmeYazisi(id) {
+  return liste.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
+
+// ---------- arayüz ----------
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -33,17 +57,22 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.textContent = dugmeYazisi(ilan.id);
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
-function ciz(liste) {
-  $("#ilanlar").replaceChildren(...liste.map(kart));
-  if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
-  else durum("veri", `${liste.length} ilan`);
+function ciz(gosterilecek) {
+  $("#ilanlar").replaceChildren(...gosterilecek.map(kart));
+  if (gosterilecek.length === 0) durum("bos", "Gösterilecek ilan yok.");
+  else durum("veri", `${gosterilecek.length} ilan`);
 }
 
+// ---------- süzgeç ve arama ----------
 function suz() {
   const seciliAlan = $("#alan").value;
   const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
@@ -53,15 +82,11 @@ function suz() {
 
     const pozisyon = (ilan.pozisyon ?? "").toLocaleLowerCase("tr");
     const firma = (ilan.firma ?? "").toLocaleLowerCase("tr");
-    const tur = (ilan.tur ?? "").toLocaleLowerCase("tr");
-    const alanMetni = (ALAN_ADI[ilan.alan] ?? ilan.alan ?? "").toLocaleLowerCase("tr");
 
     const metinUygun =
       !aranan ||
       pozisyon.includes(aranan) ||
-      firma.includes(aranan) ||
-      tur.includes(aranan) ||
-      alanMetni.includes(aranan);
+      firma.includes(aranan);
 
     return alanUygun && metinUygun;
   });
@@ -72,27 +97,40 @@ function suz() {
 function dinleyicileriKur() {
   $("#alan").addEventListener("change", suz);
   $("#arama").addEventListener("input", suz);
+
+  // Olay delegasyonu: tek dinleyici, bütün .basvur düğmeleri için
+  $("#ilanlar").addEventListener("click", (olay) => {
+    const dugme = olay.target.closest(".basvur");
+    if (!dugme) return;
+
+    const id = Number(dugme.closest("li").dataset.id); // dataset metindir, sayıya çevir
+
+    if (liste.includes(id)) {
+      liste = liste.filter((x) => x !== id);
+    } else {
+      liste.push(id);
+    }
+
+    listeyiYaz();
+    dugme.textContent = dugmeYazisi(id);
+    sayaciGuncelle();
+  });
 }
 
 async function baslat() {
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
-
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
 
     if (!yanit.ok) {
       throw new Error(`HTTP ${yanit.status}`);
     }
 
-
-    ilanlar = await yanit.json();  // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
+    ilanlar = await yanit.json();
 
     dinleyicileriKur();
     suz();
-
-    
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
