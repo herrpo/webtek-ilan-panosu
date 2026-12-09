@@ -2,7 +2,7 @@
 
 **Ad Soyad:** Arian Nabil
 
-**Site:** https://herrpo.github.io/webtek-ilan-panosu
+**Site:** https://herrpo.github.io/webtek-ilan-panosu/
 
 ISE-201 Web Teknolojileri dönem ödevi. Staj ve iş ilanlarını tek sayfada toplayan, yalnızca HTML, CSS ve JavaScript ile yazılmış bir ilan panosu.
 
