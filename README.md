@@ -14,7 +14,7 @@ ISE-201 Web Teknolojileri dönem ödevi. Staj ve iş ilanlarını tek sayfada to
 
 **Adım 2 - Başvuru formu:** Ad soyad, e-posta, telefon, bağlantı, ilgi alanı ve onay kutusundan oluşan bir form yaptım. Doğrulamayı `required`, `type="email"`, `type="url"` ve telefon için `pattern` ile sağladım. `form.js` sayfa yenilenmesini engelliyor, "Başvurunuz alındı." yazıyor ve formu temizliyor.
 
-**Adım 3 - Tema:** `stil.css` içinde `--ton` değişkenini tanımladım (ton: [KENDİ TONUN]). Ana renk, diğer renkler ve düğmeler bu tondan üretiliyor.
+**Adım 3 - Tema:** `stil.css` içinde `--ton` değişkenini tanımladım (ton: 196). Ana renk, diğer renkler ve düğmeler bu tondan üretiliyor.
 
 **Adım 4 - Duyarlı ızgara:** İlan kartlarını `grid` ve `repeat(auto-fit, minmax(280px, 1fr))` ile dizdim. Telefonda tek sütun, geniş ekranda birden fazla sütun oluyor.
 
